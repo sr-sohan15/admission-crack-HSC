@@ -14,62 +14,57 @@ import ArtsMockExam from "../Pages/Arts/ArtsMockExam";
 import SuperSuggestion from "../Pages/Arts/SuperSuggestion";
 import AdminDashboard from "../Pages/AdminDashboard";
 
-export const router = createBrowserRouter(
-  [
-    {
-      path: "/",
-      element: <RootLayout />,
-      errorElement: <ErrorPage />,
-
-      children: [
-        {
-          index: true,
-          element: <Home />,
-        },
-        {
-          path: "science",
-          element: <ScienceHome />,
-        },
-        {
-          path: "science/subject/:subjectId",
-          element: <SubjectHacks />,
-        },
-        {
-          path: "science/mock",
-          element: <MockExam />,
-        },
-        {
-          path: "arts",
-          element: <ArtsHome />,
-        },
-        {
-          path: "arts/subject/:subjectId",
-          element: <ArtsSubject />,
-        },
-        {
-          path: "arts/suggestion/:subjectId",
-          element: <SuperSuggestion />,
-        },
-        {
-          path: "arts/mock",
-          element: <ArtsMockExam />,
-        },
-        {
-          path: "mock-exam",
-          element: <MockExam />,
-        },
-        {
-          path: "bookmarks",
-          element: <Bookmarks />,
-        },
-        {
-          path: "admin-studio",
-          element: <AdminDashboard />,
-        },
-      ],
-    },
-  ],
+export const router = createBrowserRouter([
   {
-    basename: "/admission-crack-HSC",
-  }
-);
+    path: "/",
+    element: <RootLayout />,
+    errorElement: <ErrorPage />,
+
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: "science",
+        element: <ScienceHome />,
+      },
+      {
+        path: "science/subject/:subjectId",
+        element: <SubjectHacks />,
+      },
+      {
+        path: "science/mock",
+        element: <MockExam />,
+      },
+      {
+        path: "arts",
+        element: <ArtsHome />,
+      },
+      {
+        path: "arts/subject/:subjectId",
+        element: <ArtsSubject />,
+      },
+      {
+        path: "arts/suggestion/:subjectId",
+        element: <SuperSuggestion />,
+      },
+      {
+        path: "arts/mock",
+        element: <ArtsMockExam />,
+      },
+      {
+        path: "mock-exam",
+        element: <MockExam />,
+      },
+      {
+        path: "bookmarks",
+        element: <Bookmarks />,
+      },
+      {
+        path: "admin-studio",
+        element: <AdminDashboard />,
+      },
+    ],
+  },
+]);
