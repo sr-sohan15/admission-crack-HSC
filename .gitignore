@@ -7,7 +7,14 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Environment Variables (Secret Keys)
+.env
+.env.*
+admission-crack-server/.env
+admission-crack-server/.env.*
+
 node_modules
+admission-crack-server/node_modules
 dist
 dist-ssr
 *.local

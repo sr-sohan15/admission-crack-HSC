@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import artsData from "../../Data/Arts/artsData";
 import englishBank from "../../Data/Arts/englishBank";
-import banglaBank from "../../Data/Arts/banglaBank";
-import gkBank from "../../Data/Arts/gkBank";
+import banglaBank from "./banglaBank";
+import gkBank from "./gkBank";
 
 /* ---------- Settings (official circular dekhe milie nao) ---------- */
 const EXAM_MINUTES = 60;

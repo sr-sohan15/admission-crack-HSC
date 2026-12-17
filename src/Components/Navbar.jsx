@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import React, { useState, useRef } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { FiBookmark, FiMenu, FiX } from 'react-icons/fi';
 import { FaSun, FaMoon } from 'react-icons/fa';
 
 const Navbar = ({ isDarkMode, toggleTheme }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const clickCountRef = useRef(0);
+  const clickTimerRef = useRef(null);
 
   const linkClass = ({ isActive }) =>
     isActive
@@ -13,12 +16,32 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
+  // লোগোতে পরপর ৫ বার দ্রুত ক্লিক করলে গোপন Admin Studio ওপেন হবে
+  const handleLogoClick = () => {
+    closeMobileMenu();
+    clickCountRef.current += 1;
+
+    if (clickTimerRef.current) {
+      clearTimeout(clickTimerRef.current);
+    }
+
+    if (clickCountRef.current >= 5) {
+      clickCountRef.current = 0;
+      navigate('/admin-studio');
+      return;
+    }
+
+    clickTimerRef.current = setTimeout(() => {
+      clickCountRef.current = 0;
+    }, 2000);
+  };
+
   return (
     <header className="w-full border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 sticky top-0 backdrop-blur-md z-50 transition-colors">
       <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
         
-        {/* লোগো */}
-        <Link to="/" onClick={closeMobileMenu} className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink">
+        {/* লোগো (Secret 5-Click Admin Trigger সহ) */}
+        <Link to="/" onClick={handleLogoClick} className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink select-none">
           <span className="w-8 h-8 sm:w-9 sm:h-9 bg-emerald-500 rounded-lg sm:rounded-xl flex items-center justify-center font-black text-slate-950 text-lg sm:text-xl shadow-lg shadow-emerald-500/20 shrink-0">
             ⚡
           </span>
@@ -35,7 +58,6 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
         {/* ডানপাশ: থিম টগল ও মেনু */}
         <div className="flex items-center gap-2 sm:gap-3 md:gap-4 shrink-0">
           
-          {/* থিম টগল বাটন */}
           {toggleTheme && (
             <button
               type="button"
@@ -47,7 +69,7 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
             </button>
           )}
 
-          {/* ডেস্কটপ মেনু লিঙ্ক */}
+          {/* ডেস্কটপ মেনু লিঙ্ক (শুধুমাত্র স্টুডেন্টদের জন্য) */}
           <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-xs lg:text-sm font-semibold whitespace-nowrap">
             <NavLink to="/" className={linkClass}>Home</NavLink>
             <NavLink to="/science" end className={linkClass}>Science (বিজ্ঞান)</NavLink>

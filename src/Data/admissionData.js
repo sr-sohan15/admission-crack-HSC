@@ -1,3 +1,4 @@
+
 export const admissionData = {
   science: {
     title: "বিজ্ঞান ইউনিট (DU A / GST KA)",
