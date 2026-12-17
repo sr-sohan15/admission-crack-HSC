@@ -38,20 +38,20 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
 
   return (
     <header className="w-full border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 sticky top-0 backdrop-blur-md z-50 transition-colors">
-      <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-2">
         
         {/* লোগো (Secret 5-Click Admin Trigger সহ) */}
-        <Link to="/" onClick={handleLogoClick} className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink select-none">
+        <Link to="/" onClick={handleLogoClick} className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink select-none">
           <img
             src="/logo.jpg"
             alt="AdmissionCrack"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl object-cover shadow-lg shadow-emerald-500/20 shrink-0 border border-slate-200 dark:border-slate-700"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover shadow-lg shadow-emerald-500/20 shrink-0 border border-slate-200 dark:border-emerald-500/30"
           />
           <div className="min-w-0">
-            <h1 className="font-extrabold text-xs sm:text-base text-slate-900 dark:text-white leading-tight truncate">
+            <h1 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-tight truncate">
               Admission<span className="text-emerald-500 dark:text-emerald-400">Crack</span>
             </h1>
-            <p className="text-[7px] sm:text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider whitespace-nowrap">
+            <p className="text-[8px] sm:text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider whitespace-nowrap">
               Smart Varsity Mission
             </p>
           </div>
