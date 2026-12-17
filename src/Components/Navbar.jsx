@@ -40,24 +40,40 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
     <header className="w-full border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 sticky top-0 backdrop-blur-md z-50 transition-colors">
       <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-2">
         
-        {/* লোগো (Secret 5-Click Admin Trigger সহ) */}
-        <Link to="/" onClick={handleLogoClick} className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink select-none">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-slate-200 dark:border-emerald-500/40 shadow-lg shadow-emerald-500/20 shrink-0 bg-[#0b1120]">
-            <img
-              src="/logo.jpg"
-              alt="AdmissionCrack"
-              className="w-full h-full object-cover object-top scale-[1.7] translate-y-1"
-            />
-          </div>
-          <div className="min-w-0">
-            <h1 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-tight truncate">
-              Admission<span className="text-emerald-500 dark:text-emerald-400">Crack</span>
-            </h1>
-            <p className="text-[8px] sm:text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider whitespace-nowrap">
-              Smart Varsity Mission
-            </p>
-          </div>
-        </Link>
+      {/* লোগো (Secret 5-Click Admin Trigger সহ) */}
+<Link
+  to="/"
+  onClick={handleLogoClick}
+  className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink select-none group"
+>
+  <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:shadow-emerald-400/40 group-hover:scale-105 transition-all duration-300 shrink-0 ring-1 ring-white/20">
+    {/* কাস্টম ভেক্টর আইকন (গ্র্যাজুয়েশন ক্যাপ + বজ্রপাত) */}
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      className="w-6 h-6 text-slate-950 transition-transform duration-300 group-hover:rotate-3"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+      <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+    </svg>
+    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[9px] font-black shadow-md">
+      ⚡
+    </span>
+  </div>
+
+  <div className="min-w-0">
+    <h1 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-tight truncate tracking-tight">
+      Admission<span className="text-emerald-500 dark:text-emerald-400">Crack</span>
+    </h1>
+    <p className="text-[8px] sm:text-[10px] text-emerald-600 dark:text-emerald-400/90 font-semibold tracking-wider uppercase whitespace-nowrap">
+      Smart Varsity Mission
+    </p>
+  </div>
+</Link>
 
         {/* ডানপাশ: থিম টগল ও মেনু */}
         <div className="flex items-center gap-2 sm:gap-3 md:gap-4 shrink-0">
