@@ -42,11 +42,13 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
         
         {/* লোগো (Secret 5-Click Admin Trigger সহ) */}
         <Link to="/" onClick={handleLogoClick} className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink select-none">
-          <img
-            src="/logo.jpg"
-            alt="AdmissionCrack"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover shadow-lg shadow-emerald-500/20 shrink-0 border border-slate-200 dark:border-emerald-500/30"
-          />
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-slate-200 dark:border-emerald-500/40 shadow-lg shadow-emerald-500/20 shrink-0 bg-[#0b1120]">
+            <img
+              src="/logo.jpg"
+              alt="AdmissionCrack"
+              className="w-full h-full object-cover object-top scale-[1.7] translate-y-1"
+            />
+          </div>
           <div className="min-w-0">
             <h1 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-tight truncate">
               Admission<span className="text-emerald-500 dark:text-emerald-400">Crack</span>
